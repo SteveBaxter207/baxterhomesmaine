@@ -167,7 +167,7 @@ footer .lic{text-align:right}
     <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <ul id="menu">
       <li><a href="#home">Home</a></li>
-      <li><a href="#find-your-home">Find Your Home</a></li>
+      <li><a href="#request-a-quote">Request a Quote</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="#about">About Us</a></li>
     </ul>
@@ -182,7 +182,7 @@ footer .lic{text-align:right}
     <h1>Where <em>Affordability</em> Meets Quality</h1>
     <p class="lead">New manufactured and modular homes, delivered and set anywhere in Maine. Family owned, on Sabattus Street in Lewiston.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="#find-your-home">Find Your Home</a>
+      <a class="btn btn-primary" href="#request-a-quote">Request a Quote</a>
       <a class="btn btn-ghost" href="#contact">Visit the Lot</a>
     </div>
   </div>
@@ -272,7 +272,7 @@ footer .lic{text-align:right}
           <video src="img/office-tour.mp4" poster="img/office-tour-poster.jpg" autoplay controls muted loop playsinline preload="auto" aria-label="Tour of the Baxter Homes sales office on Sabattus Street"></video>
           <span>Take a look around our sales office. It's a Pine Grove NETR G-3371, so you can see the finishes in person.</span>
         </div>
-        <div class="card"><div><b>Looking for a home?</b><span>Answer a few quick questions and we'll point you to the right fit.</span><a class="btn btn-primary" href="#find-your-home" style="justify-self:start;margin-top:8px">Find Your Home</a></div></div>
+        <div class="card"><div><b>Looking for a home?</b><span>Answer a few quick questions and we'll point you to the right fit.</span><a class="btn btn-primary" href="#request-a-quote" style="justify-self:start;margin-top:8px">Request a Quote</a></div></div>
       </div>
     </div>
   </div>
@@ -280,13 +280,13 @@ footer .lic{text-align:right}
 </div>
 
 
-<div class="page" data-page="find-your-home">
-<section id="find-your-home">
+<div class="page" data-page="request-a-quote">
+<section id="request-a-quote">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Find Your Home</p>
+      <p class="eyebrow">Request a Quote</p>
       <h2>Tell us what you're looking for</h2>
-      <p>A few quick questions so we can point you to the right home. No pressure, and we'll reach out within one business day.</p>
+      <p>A few quick questions so we can put together a quote for the right home. No pressure, and we'll reach out within one business day.</p>
     </div>
     <div class="find-wrap">
       <form class="form" id="contact-form" action="https://formspree.io/f/mqppqllb" method="POST">
@@ -324,7 +324,7 @@ footer .lic{text-align:right}
           </div>
         </fieldset>
         <div class="row"><label for="c-msg">Anything else we should know?</label><textarea id="c-msg" name="Message from Web Form" rows="3" placeholder="Must-haves, questions, the lot you're looking at..."></textarea></div>
-        <input type="hidden" name="Lead source" value="Website"><input type="hidden" name="Contact status" value="Not contacted"><input type="hidden" name="_subject" value="New Find Your Home lead from baxterhomesmaine.com"><input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="Lead source" value="Website"><input type="hidden" name="Contact status" value="Not contacted"><input type="hidden" name="_subject" value="New Request a Quote lead from baxterhomesmaine.com"><input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
         <button class="btn btn-primary" type="submit">Send</button>
         <div class="note" id="c-note">Thanks! We got your info and will reach out shortly.</div>
         <small>Submitting does not affect your credit.</small>
@@ -347,6 +347,7 @@ footer .lic{text-align:right}
   var pages=document.querySelectorAll('.page'),links=document.querySelectorAll('.nav ul a'),menu=document.getElementById('menu'),btn=document.getElementById('menu-btn');
   var names=[];pages.forEach(function(p){names.push(p.dataset.page)});
   function show(name){
+    if(name==='find-your-home')name='request-a-quote';
     if(names.indexOf(name)<0)name='home';
     pages.forEach(function(p){p.classList.toggle('active',p.dataset.page===name)});
     links.forEach(function(a){if(a.getAttribute('href')==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
